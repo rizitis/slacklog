@@ -1,3 +1,8 @@
+# build-check.yml
+#
+# Forgejo Actions workflow to test whether a package builds via sbopkg-ci
+# Store in: .forgejo/workflows/build-check.yml
+
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +20,9 @@ jobs:
       image: rizitis/slackware-slacker:sbopkg-ci_slacker-very_mini-testing
 
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Test build with sbopkg-ci
         run: |
           set -euo pipefail
