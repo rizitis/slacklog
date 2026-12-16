@@ -25,7 +25,9 @@ jobs:
 
       - name: Test build with slacker and sbopkg-ci
         run: |
+          slacker -V --yes
           slacker update --yes
+          cat /etc/slacker/templates/python.template
           slacker install-template sbo_env --yes
           sbopkg-ci -r
           sbopkg-ci -k -a -i "${{ inputs.package_name }}"
