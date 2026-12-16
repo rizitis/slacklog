@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       package_name:
-        description: "Package name to test building with sbopkg-ci -a -i"
+        description: "Build slacklog for python3.14 with slacker"
         required: true
         type: string
         default: "python3-slacklog"
@@ -27,10 +27,5 @@ jobs:
         run: |
           slacker update --yes
           slacker install-template sbo_env --yes
-          slacker search linuxdoc-tools
-          slacker list-repos --yes
-          slacker frozen --yes
-          slacker pin --yes
-          slacker nodep --yes
           sbopkg-ci -r
           sbopkg-ci -k -a -i "${{ inputs.package_name }}"
