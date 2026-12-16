@@ -28,6 +28,6 @@ jobs:
           set -euo pipefail
           slacker update --yes
           slacker install-template sbo_env --yes
-          slacker install python-vcs_versioning python-pathspec python-hatchling python-pluggy python-trove-classifiers linuxdoc-tools --yes
+          slacker install linuxdoc-tools --yes
           sbopkg-ci -r
           sbopkg-ci -a -i "${{ inputs.package_name }}"
