@@ -31,7 +31,7 @@ Requirements
 
 In addition to Python, `python3-dateutil` from SlackBuilds.org is required.
 
-Python 3.09 and 3.12 is tested together with python3-dateutil-2.9.0.
+Python 3.09 and 3.14 is tested together with python3-dateutil-2.9.0.
 
 
 Installation
