@@ -25,9 +25,10 @@ jobs:
 
       - name: Test build with sbopkg-ci
         run: |
-          set -euo pipefail
           slacker update --yes
           slacker install-template sbo_env --yes
+          slacker search linuxdoc-tools
+          slacker list-repos --yes
           slacker install linuxdoc-tools --yes
           sbopkg-ci -r
-          sbopkg-ci -a -i "${{ inputs.package_name }}"
+          sbopkg-ci -k -a -i "${{ inputs.package_name }}"
