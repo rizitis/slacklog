@@ -23,12 +23,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Test build with sbopkg-ci
+      - name: Test build with slacker and sbopkg-ci
         run: |
           slacker update --yes
           slacker install-template sbo_env --yes
           slacker search linuxdoc-tools
           slacker list-repos --yes
-          slacker install linuxdoc-tools --yes
+          slacker frozen --yes
+          slacker pin --yes
+          slacker nodep --yes
           sbopkg-ci -r
           sbopkg-ci -k -a -i "${{ inputs.package_name }}"
