@@ -17,7 +17,7 @@ jobs:
     runs-on: slackware
 
     container:
-      image: ghcr.io/rizitis/slackware64-current-ci:sbopkg-ci_slacker-very_mini-testing
+      image: rizitis/slackware-slacker:sbopkg-ci_slacker-very_mini-testing
 
     steps:
       - name: Check out repository
